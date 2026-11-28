@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "datecalc"
+version = "1.0.0"
+description = "datecalc —— 零依赖的日期计算命令行工具:加减时长(月末钳位)/差值/工作日统计/星期查询,支持 today 等相对词"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "JAKE1266" }]
+keywords = ["date", "calendar", "workdays", "arithmetic", "cli"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: Chinese (Simplified)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Scheduling",
+    "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/JAKE1266/datecalc"
+Issues = "https://github.com/JAKE1266/datecalc/issues"
+
+[project.scripts]
+datecalc = "datecalc.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

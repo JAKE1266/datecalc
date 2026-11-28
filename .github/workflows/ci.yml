@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    name: 测试(${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: 运行单元测试
+        run: python -m unittest discover -s tests -v
+      - name: 冒烟测试(钳位/差值/星期)
+        run: |
+          python -m datecalc --version
+          python -m datecalc add 2026-01-31 1mo | grep -q "2026-02-28"
+          python -m datecalc diff 2026-01-01 2026-11-28 | grep -q "331"
+          python -m datecalc weekday 2026-11-28 | grep -q "周六"
+          python -m datecalc workdays 2026-11-2 2026-11-8 | grep -q "5 天"
