@@ -12,4 +12,11 @@
 - `diff_days()` / `workdays_between()`:差值带符号;工作日含两端、跳过周末、负区间取负、常数长度算法
 - `weekday_name()` / `is_workday()` / `next_workday()`
 - CLI:add / diff / workdays / weekday 四个子命令,`--json` 全支持
-- 25 个单元测试;GitHub Actions 三系统 × 三 Python 版本 CI
+- 26 个单元测试;GitHub Actions 构建真实 wheel 后于三系统 × 三 Python 版本 CI
+
+### 修复
+- CLI 标准流统一 UTF-8,旧编码控制台(如英文 Windows 的 cp1252)下中文输出不再崩溃
+
+### 改进
+- CI 构建真实 wheel 并离线安装,在仓库外运行已安装冒烟与全部测试;新增 cp1252 控制台回归测试
+- sdist 包含更新日志与测试文件

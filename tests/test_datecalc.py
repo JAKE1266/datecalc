@@ -3,9 +3,13 @@
 import contextlib
 import io
 import json
+import os
+import subprocess
 import sys
 import unittest
+
 from datetime import date
+from pathlib import Path
 
 from datecalc.core.dates import (WEEKDAY_NAMES, add, diff_days, is_workday,
                                  next_workday, parse_date, parse_duration,
@@ -161,6 +165,21 @@ class CliTest(unittest.TestCase):
         code, _, err = self.run_cli("add", "2026-11-28", "soon")
         self.assertEqual(code, 1)
         self.assertIn("无法识别的时长", err)
+
+
+class ConsoleEncodingTest(unittest.TestCase):
+    def test_chinese_output_under_cp1252_console(self):
+        """英文 Windows(cp1252)控制台下,中文按 UTF-8 输出且不崩溃。"""
+        env = {**os.environ, "PYTHONIOENCODING": "cp1252", "PYTHONUTF8": "0",
+               "PYTHONPATH": str(Path(__file__).resolve().parents[1] / "src")}
+
+        result = subprocess.run(
+            [sys.executable, "-m", "datecalc", "add", "2026-01-31", "1mo"],
+            capture_output=True, env=env)
+        self.assertEqual(result.returncode, 0,
+                         result.stderr.decode("utf-8", "replace"))
+        self.assertIn("周六", result.stdout.decode("utf-8"))
+
 
 
 if __name__ == "__main__":
