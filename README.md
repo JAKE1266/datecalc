@@ -1,3 +1,5 @@
+> **已并入 [pykit](https://github.com/JAKE1266/pykit)，请使用 pykit datecalc** — 本仓库保留为历史参考。
+
 # datecalc
 
 零依赖的日期计算命令行工具:加减时长(**月末日钳位**)、两日期差值、工作日统计(跳过周末)、星期查询。支持 `today` / `明天` 等相对词与 `30d` / `2w` / `3mo` / `1y2mo` 组合时长。只依赖 Python 标准库。
